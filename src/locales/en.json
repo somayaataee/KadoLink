@@ -1,0 +1,18 @@
+{
+  "appName": "Surprise Maker",
+  "subtitle": "Create a special surprise for someone you love",
+  "language": "Language",
+  "persian": "Persian",
+  "english": "English",
+  "formTitle": "Surprise Settings",
+  "receiver": "Receiver Name",
+  "sender": "Your Name",
+  "bubbleWords": "Bubble Game Words",
+  "question": "Secret Question",
+  "answer": "Answer",
+  "finalMessage": "Final Message",
+  "photos": "Choose Photos",
+  "create": "Create Surprise",
+  "preview": "Surprise Preview",
+  "openLetter": "Open Letter"
+}
