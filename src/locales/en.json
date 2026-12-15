@@ -5,7 +5,7 @@
   "persian": "Persian",
   "english": "English",
   "formTitle": "Surprise Settings",
-  "mobileTitle":"A letter has arrived for you. Tap it.",
+  "envelopeHint":"A letter has arrived for you. Tap it.",
   "reciver": "Receiver Name",
   "sender": "Your Name",
   "bubbleWords": "Bubble Game Words",
@@ -15,5 +15,7 @@
   "photos": "Choose Photos",
   "create": "Create Surprise",
   "preview": "Surprise Preview",
-  "openLetter": "Open Letter"
+  "openLetter": "Open Letter",
+  "greeting":" Dear {{name}}"
+  
 }

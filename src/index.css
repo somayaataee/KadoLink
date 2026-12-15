@@ -14,4 +14,37 @@ body{
     label{
         @apply text-[#b3a5d1]
     }
+    
+}
+@keyframes float{
+    0%,100%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-10px);
+    }
+}
+#float {
+  animation: float 2s ease-in-out infinite;
+  box-shadow: 0 0 50px #a855f766;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+ 25%, 50%,75% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  
+
+  100% {
+    transform:translateX(0);
+    opacity: 0;
+  }
+}
+
+#animate-pop {
+  animation: pop 0.7s ease-in-out forwards;
 }

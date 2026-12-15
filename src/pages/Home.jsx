@@ -7,12 +7,12 @@ export default function Home() {
   //states
   const[data,setData]=useState({
     name:'',
-    reciver:'',
-    sender:'',
-    bubbleWords:'',
-    question:'',
-    answer:'',
-    finalMessage:'',
+    reciver:'دوست',
+    sender:'آشنا',
+    bubbleWords:'تولدت مبارک، همیشه خوش باشی',
+    question:'۲ جمع ۲ چند می‌شود؟',
+    answer:'4',
+    finalMessage:'از ته دل برایت بهترین‌ها را آرزو می‌کنم 💜',
 
   });
 
