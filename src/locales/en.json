@@ -16,6 +16,9 @@
   "create": "Create Surprise",
   "preview": "Surprise Preview",
   "openLetter": "Open Letter",
-  "greeting":" Dear {{name}}"
-  
+  "greeting":" Dear {{name}}",
+  "giftTextClick":"Knock three times on the box",
+  "giftText":"Your gift is here",
+  "roundText":"Once again",
+  "textBubbles":"حباب ها را بترقان"
 }

@@ -5,6 +5,12 @@ export default function PhonePreview({data}){
 
   const[stage,setStage] = useState('envelope');
   const[clickGift,setClickGift]=useState(0);
+  const [popped,setPopped] =useState([]);
+
+
+  const bubbleEmojis =['🤍','✨','🎈','🎉','♥️','💞','🎊','💐'];
+  const words = data.bubbleWords.split(" ");
+
 
 
   function handelClick(){
@@ -39,25 +45,37 @@ export default function PhonePreview({data}){
               {/* ---step 2 */}
               {stage === 'gift' && (
                <div>
-                 <h2>تحفه ات اینجاست</h2>
-              {clickGift === 0 && <p>سه بار روی جعبه بزن</p>}<br/>
-              {clickGift > 0 && <p>{clickGift}   بار دیگر </p>}
+                 <h2>{t('giftText')}</h2>
+              {clickGift === 0 && <p>{t('giftTextClick')}</p>}<br/>
+              {clickGift > 0 && <p>{clickGift} {t('roundText')}</p>}
                
+              
                 <button onClick={handelClick} className="text-7xl">🎁</button>
                </div>
               )}
               {/* ----step 3 */}
               {stage === 'bubbles' && (
                 <div>
-                  <p>باز شد!</p>
-                  <p>🎉</p>
+                  <div>
+                    <p>باز شد!</p>
+                    <p>🎉</p>
+                  </div>
+
+                  <div>
+                    <h2>{t('textBubbles')}</h2>
+                    {bubbleEmojis.map((emojies,i)=>(
+                      !popped.includes(i) && (
+                        <button onClick={()=>setPopped([...popped,i])} key={i} className="text-4xl">{emojies}</button>
+                      )
+                      
+                    ))}
+                    <p>{popped.length}</p>
+                  </div>
                 </div>
+                
               )}
-              
             </div>
           </div>
-        
-        
         </>
     );
 }

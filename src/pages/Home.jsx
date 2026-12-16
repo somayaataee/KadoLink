@@ -6,7 +6,6 @@ export default function Home() {
 
   //states
   const[data,setData]=useState({
-    name:'',
     reciver:'دوست',
     sender:'آشنا',
     bubbleWords:'تولدت مبارک، همیشه خوش باشی',

@@ -16,5 +16,9 @@
   "create": "ساخت سورپرایز",
   "preview": "پیش‌نمایش سورپرایز",
   "openLetter": "باز کردن نامه",
-  "greeting":"{{name}} عزیز"
+  "greeting":"{{name}} عزیز",
+  "giftTextClick":"سه بار روی جعبه بزن",
+  "giftText":"تحفه ات اینجاست",
+  "roundText":"Once again",
+  "textBubbles":"Pop the bubbles"
 }
