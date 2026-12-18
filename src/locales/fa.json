@@ -5,7 +5,7 @@
   "persian": "فارسی",
   "english": "انگلیسی",
   "formTitle": "تنظیمات سورپرایز",
-  "envelopeHint":"یک نامه برایت رسیده. رویش بزن.",
+  "envelopeHint":"یک نامه برایت رسیده. رویش کلیک کن.",
   "reciver": "نام گیرنده",
   "sender": "نام تو",
   "bubbleWords": "جمله بازی حباب‌ها",
@@ -19,7 +19,9 @@
   "greeting":"{{name}} عزیز",
   "giftTextClick":"سه بار روی جعبه بزن",
   "giftText":"تحفه ات اینجاست",
-  "roundText":"Once again",
-  "textBubbles":"Pop the bubbles",
-  "Friend":"دوست"
+  "roundText":"بار دیگر  ",
+  "Friend":"دوست",
+  "textBubbles":"حباب ها را بترقان",
+  "open":"باز شد"
+
 }
