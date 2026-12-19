@@ -8,9 +8,10 @@
   "envelopeHint":"یک نامه برایت رسیده. رویش کلیک کن.",
   "reciver": "نام گیرنده",
   "sender": "نام تو",
+  "fromSender":"از طرف{{sender}}",
   "bubbleWords": "جمله بازی حباب‌ها",
   "question": "سؤال مخفی",
-  "answer": "جواب سؤال",
+  "answer": "جواب ",
   "finalMessage": "پیام پایانی",
   "photos": "انتخاب عکس‌ها",
   "create": "ساخت سورپرایز",
@@ -22,6 +23,10 @@
   "roundText":"بار دیگر  ",
   "Friend":"دوست",
   "textBubbles":"حباب ها را بترقان",
-  "open":"باز شد"
+  "open":"باز شد",
+  "textEror":"نه! دوباره تلاش کن ",
+  "finalMessageText":"از ته دل بهترین ها را برایتان آرزو میکنم ",
+  "finalButton":"از اول",
+  "defaultSender":"یک آشنا"
 
 }

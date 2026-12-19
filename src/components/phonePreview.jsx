@@ -9,9 +9,11 @@ export default function PhonePreview({ data }) {
   const [popped, setPopped] = useState([]);
   const [guess, setGuess] = useState("");
   const [unlock, setUnlock] = useState(false);
+  const [tries,setTries]= useState(0);
 
   const { t } = useTranslation();
   const receiverName = data.reciver || t("Friend");
+  const senderName = data.sender || t('defaultSender');
 
   const bubbleEmojis = ["🤍", "✨", "🎈", "🎉", "♥️", "💞", "🎊", "💐"];
   const words = data.bubbleWords.split(" ");
@@ -27,6 +29,26 @@ export default function PhonePreview({ data }) {
       setTimeout(() => {
         setStage('bubbles')
       }, 900);
+    }
+  }
+  // open lock
+  function normalize(text){
+    return text 
+    .trim()
+    .toLowerCase()
+    .replace(/[0-9]/g,(c=>'0123456789'.indexOf(c)))
+  }
+
+  function checkAnswer(){
+    if(normalize(guess) === normalize(data.answer)){
+      setUnlock(true);
+
+      setTimeout(() => {
+        setStage('final')
+      }, 900);
+
+    }else{
+      setTries(tries + 1);
     }
   }
 
@@ -100,50 +122,71 @@ export default function PhonePreview({ data }) {
                   </span>
                 ))}
                 <br />
-                <div className="border border-white/20 mt-8 relative w-[270px] h-[330px] rounded-2xl overflow-hidden">
-                  {!allRevealed &&
-                  bubbleEmojis.map(
-                    (emojies, i) =>
-                      !popped.includes(i) && (
+                  {!allRevealed && (
+                    <div className="relative mt-8 h-[330px] w-[270px] overflow-hidden rounded-2xl border border-white/20">
+                      {bubbleEmojis.map((emojies, i) =>
+                        !popped.includes(i) && (
                           <button
-                          onClick={() => setPopped([...popped, i])}
-                          key={i} style={{ left: `${3 + (i * 37) % 75}%`, animationDelay: `${-i * 0.8}s`}}
-                          className="bubble text-2xl absolute w-[64px] h-[64px]  p-2 bg-white/6 border border-white/25 rounded-full">
-                          {emojies}
-                        </button>
-                        
-                      ),
+                            onClick={() => setPopped([...popped, i])}
+                            key={i}
+                            style={{ left: `${3 + (i * 37) % 75}%`, animationDelay: `${-i * 0.8}s` }}
+                            className="bubble absolute h-[64px] w-[64px] rounded-full border border-white/25 bg-white/6 p-2 text-2xl"
+                          >
+                            {emojies}
+                          </button>
+                        )
+                      )}
+                    </div>
                   )}
-                </div>
                 
                 {/* <p>{popped.length}</p> */}
                 {allRevealed && (
-                  <button onClick={() => setStage("lock")}>ادامه</button>
+                  <button className="m-5 px-5 py-2 rounded-2xl text-black font-bold shadow-[0_0_15px_rgba(192,132,252,0.6)]  bg-[#c084fc]" onClick={() => setStage("lock")}>ادامه</button>
                 )}
               </div>
           )}
 
           {/* ----step 4 */}
           {stage === "lock" && (
-            <div>
-              <h2 className="text-3xl">قفل آخر</h2>
-              <span className="text-7xl">{unlock ? "🔓" : "🔒"}</span>
-              <p>{data.question}</p>
+            <div className="-mt-20">
+              <h2 className="text-2xl m-5 font-bold ">قفل آخر</h2>
+              <span key={tries} className="float text-8xl shake inline-block">{unlock ? "🔓" : "🔒"}</span>
+              <p className="mt-16 mb-5">{data.question}</p>
               <input
-                className="rounded-xl px-3 py-2 text-center text-black"
+                className="rounded-xl px-3 py-2 my-6 text-center text-black"
                 type="text"
                 value={guess}
                 onChange={(e) => setGuess(e.target.value)}
               />
               <button
-                onClick={() => setUnlock(true)}
+                onClick={() => setUnlock(checkAnswer)}
                 className="rounded-xl bg-[#c084fc] px-4 py-2 font-bold text-[#1b0b33]"
               >
                 باز کن🔑
               </button>
-              <p>{guess}</p>
+              { !unlock && tries ===1 && (
+                <p className="text-red-600 mt-5">{t('textEror')}</p>
+              )}
+              {!unlock && tries >=2 && (
+                  <p className="m-3">{t('answer')} : {data.answer}</p>                
+              )}
             </div>
           )}
+
+          {/* ------step 5 */}
+          { stage === 'final' && (
+            <div className="-mt-20">
+              <h2 className="text-2xl font-bold m-7">{t('greeting',{name:receiverName})} 🎉</h2>
+              <p className="my-8">{t('finalMessageText')}</p>
+             
+                <p className="my-6"> {t('fromSender',{sender:senderName})}  </p>
+                <button className="rounded-xl bg-[#c084fc] px-4 py-2 font-bold text-[#1b0b33]">{t('finalButton')}</button>
+              
+            </div>
+            
+          )
+
+          }
         </div>
       </div>
     </>

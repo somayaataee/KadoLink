@@ -8,6 +8,7 @@
   "envelopeHint":"A letter has arrived for you. Tap it.",
   "reciver": "Receiver Name",
   "sender": "Your Name",
+  "fromSender":"form  {{sender}}",
   "bubbleWords": "Bubble Game Words",
   "question": "Secret Question",
   "answer": "Answer",
@@ -22,5 +23,10 @@
   "roundText":"Once again",
   "textBubbles":"Pop the bubbles",
   "Friend":"Friend",
-  "open":"oppened"
+  "open":"oppened",
+  "textEror":"No,Try again",
+  "finalMessageText":"From the bottom of my heart, I wish you the very best",
+  "finalButton":"First",
+  "defaultSender":"Someone"
+  
 }
