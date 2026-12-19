@@ -8,7 +8,7 @@
   "envelopeHint":"A letter has arrived for you. Tap it.",
   "reciver": "Receiver Name",
   "sender": "Your Name",
-  "fromSender":"form  {{sender}}",
+  "fromSender":"form {{sender}}",
   "bubbleWords": "Bubble Game Words",
   "question": "Secret Question",
   "answer": "Answer",
@@ -22,11 +22,14 @@
   "giftText":"Your gift is here",
   "roundText":"Once again",
   "textBubbles":"Pop the bubbles",
-  "Friend":"Friend",
+  "defaultFriend":"Friend",
   "open":"oppened",
   "textEror":"No,Try again",
-  "finalMessageText":"From the bottom of my heart, I wish you the very best",
   "finalButton":"First",
-  "defaultSender":"Someone"
+  "defaultSender":"Someone",
+  "defaultWords": "Happy birthday, stay happy always",
+  "defaultQuestion": "What is 2 plus 2?",
+  "defaultAnswer": "4",
+  "defaultMessage": "From the bottom of my heart, I wish you the very best 💜"
   
 }

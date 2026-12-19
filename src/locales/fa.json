@@ -21,12 +21,16 @@
   "giftTextClick":"سه بار روی جعبه بزن",
   "giftText":"تحفه ات اینجاست",
   "roundText":"بار دیگر  ",
-  "Friend":"دوست",
+  "defaultFriend":"دوست",
   "textBubbles":"حباب ها را بترقان",
   "open":"باز شد",
   "textEror":"نه! دوباره تلاش کن ",
   "finalMessageText":"از ته دل بهترین ها را برایتان آرزو میکنم ",
   "finalButton":"از اول",
-  "defaultSender":"یک آشنا"
+  "defaultSender":"یک آشنا",
+  "defaultWords": "تولدت مبارک، همیشه خوش باشی",
+  "defaultQuestion": "۲ جمع ۲ چند می‌شود؟",
+  "defaultAnswer": "4",
+  "defaultMessage": "از ته دل برایت بهترین‌ها را آرزو می‌کنم 💜"
 
 }

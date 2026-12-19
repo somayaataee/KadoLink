@@ -6,12 +6,12 @@ export default function Home() {
 
   //states
   const[data,setData]=useState({
-    reciver:'دوست',
-    sender:'آشنا',
-    bubbleWords:'تولدت مبارک، همیشه خوش باشی',
-    question:'۲ جمع ۲ چند می‌شود؟',
-    answer:'4',
-    finalMessage:'از ته دل برایت بهترین‌ها را آرزو می‌کنم 💜',
+    reciver:'',
+    sender:'',
+    bubbleWords:'',
+    question:'',
+    answer:'',
+    finalMessage:'',
 
   });
 
@@ -43,23 +43,23 @@ export default function Home() {
    <section className="mx-auto grid max-w-5xl grid-cols-1 items-center justify-items-center gap-8 p-4 lg:grid-cols-2 ">
       <div className="w-full max-w-md">
         <form className="grid gap-2">
-          <label htmlFor="reciver">{t("reciver")}</label>
-          <input id="reciver" name="reciver" value={data.reciver} onChange={handleChange} type="text" className="rounded-xl border p-2" />
+          <label htmlFor="reciver" >{t("reciver")}</label>
+          <input placeholder={t("defaultFriend")} id="reciver" name="reciver" value={data.reciver} onChange={handleChange} type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="sender">{t("sender")}</label>
-          <input id="sender" name="sender" value={data.sender} onChange={handleChange} type="text" className="rounded-xl border p-2" />
+          <input placeholder={t("defaultSender")} id="sender" name="sender" value={data.sender} onChange={handleChange} type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="bubbleWords">{t("bubbleWords")}</label>
-          <input id="bubbleWords" name="bubbleWords" value={data.bubbleWords} onChange={handleChange} type="text" className="rounded-xl border p-2" />
+          <input placeholder={t("defaultWords")} id="bubbleWords" name="bubbleWords" value={data.bubbleWords} onChange={handleChange} type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="question">{t("question")}</label>
-          <input id="question" name="question" value={data.question} onChange={handleChange} type="text" className="rounded-xl border p-2" />
+          <input placeholder={t('defaultQuestion')} id="question" name="question" value={data.question} onChange={handleChange} type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="answer">{t("answer")}</label>
-          <input id="answer" name="answer" value={data.answer} onChange={handleChange}  type="text" className="rounded-xl border p-2" />
+          <input placeholder={t('defaultAnswer')} id="answer" name="answer" value={data.answer} onChange={handleChange}  type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="finalMessage">{t("finalMessage")}</label>
-          <textarea rows="3" name="finalMessage" value={data.finalMessage} onChange={handleChange} id="finalMessage" type="text" className="rounded-xl border p-2" />
+          <textarea placeholder={t('defaultMessage')} rows="3" name="finalMessage" value={data.finalMessage} onChange={handleChange} id="finalMessage" type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="photos">{t("photos")}</label>
           <input id="photos" type="file" accept="image/*" multiple className="rounded-xl border p-2" />

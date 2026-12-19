@@ -2,8 +2,14 @@
 body{
     background-color: black;
     color: white;
+    font-family: "Vazirmatn", Tahoma, sans-serif;
 }
-@layer{
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+@layer components{
     .btn{
 
         @apply px-4 py-2 border border-purple-800/20 rounded-full bg-purple-500 m-2 
