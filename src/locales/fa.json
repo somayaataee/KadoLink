@@ -8,7 +8,7 @@
   "envelopeHint":"یک نامه برایت رسیده. رویش کلیک کن.",
   "reciver": "نام گیرنده",
   "sender": "نام تو",
-  "fromSender":"از طرف{{sender}}",
+  "fromSender":" از طرف{{sender}} ",
   "bubbleWords": "جمله بازی حباب‌ها",
   "question": "سؤال مخفی",
   "answer": "جواب ",
@@ -31,6 +31,11 @@
   "defaultWords": "تولدت مبارک، همیشه خوش باشی",
   "defaultQuestion": "۲ جمع ۲ چند می‌شود؟",
   "defaultAnswer": "4",
-  "defaultMessage": "از ته دل برایت بهترین‌ها را آرزو می‌کنم 💜"
+  "defaultMessage": "از ته دل برایت بهترین‌ها را آرزو می‌کنم 💜",
+  "doneTitle": "سورپرایزت آماده شد!",
+  "doneHint": "لینک را برایش ارسال کن",
+  "copyLink": "کپی لینک",
+  "viewSurprise": "دیدن سورپرایز",
+  "Edit": "ویرایش"
 
 }

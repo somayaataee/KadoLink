@@ -1,6 +1,8 @@
 import { useState } from "react";
+ import { CopyIcon, PencilIcon } from "@animateicons/react/lucide";
 import { useTranslation } from "react-i18next"
 import PhonePreview from "../components/PhonePreview";
+
 export default function Home() {
   const { t, i18n } = useTranslation();
 
@@ -14,18 +16,23 @@ export default function Home() {
     finalMessage:'',
 
   });
+    const [created,setCreated] = useState(false);
+
 
   function handleChange(e){
     const {name,value} =e.target;
     setData({...data,[name]:value});
   }
 
+    function handelSubmit(e){
+    e.preventDefault();
+    setCreated(true);
+  }
+
   return (
     <div className="min-h-screen bg-[#24054f] text-white">
       {/* ---navbar */}
-      <nav
-        
-        className="grid grid-cols-[auto_1fr] sm:grid-cols-[1fr_auto_1fr] bg-[#c084fc]/10 items-center  px-3 py-4">
+      <nav className="grid grid-cols-[auto_1fr] sm:grid-cols-[1fr_auto_1fr] bg-[#c084fc]/10 items-center  px-3 py-4">
         <div className="flex shrink-0 gap-2 text-white">
           <button className="rounded-xl bg-white/20 px-3 py-2 text-sm" onClick={() => i18n.changeLanguage("fa")}> فارسی</button>
           <button className="rounded-xl bg-white/20 px-3 py-2 text-sm" onClick={() => i18n.changeLanguage("en")}>English </button>
@@ -40,14 +47,16 @@ export default function Home() {
         </div>
       </nav>
     {/* ---main section */}
-   <section className="mx-auto grid max-w-5xl grid-cols-1 items-center justify-items-center gap-8 p-4 lg:grid-cols-2 ">
-      <div className="w-full max-w-md">
-        <form className="grid gap-2">
+      {!created && (
+      <section className="mx-auto grid max-w-5xl grid-cols-1 items-center justify-items-center gap-8 p-4 lg:grid-cols-2 ">
+          <div className="w-full max-w-md">
+         
+          <form onSubmit={handelSubmit} type='submit' className="grid gap-2">
           <label htmlFor="reciver" >{t("reciver")}</label>
           <input placeholder={t("defaultFriend")} id="reciver" name="reciver" value={data.reciver} onChange={handleChange} type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="sender">{t("sender")}</label>
-          <input placeholder={t("defaultSender")} id="sender" name="sender" value={data.sender} onChange={handleChange} type="text" className="rounded-xl border p-2" />
+          <input dir="rtl" placeholder={t("defaultSender")} id="sender" name="sender" value={data.sender} onChange={handleChange} type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="bubbleWords">{t("bubbleWords")}</label>
           <input placeholder={t("defaultWords")} id="bubbleWords" name="bubbleWords" value={data.bubbleWords} onChange={handleChange} type="text" className="rounded-xl border p-2" />
@@ -64,17 +73,49 @@ export default function Home() {
           <label htmlFor="photos">{t("photos")}</label>
           <input id="photos" type="file" accept="image/*" multiple className="rounded-xl border p-2" />
 
-          <button type="submit" className="rounded-2xl bg-[#c084fc] px-6 py-3 font-bold text-[#1b0b33] shadow-[0_0_24px_#c084fc88]">{t('create')}</button>
+          <button onClick={()=>setStage()} type="submit" className="rounded-2xl bg-[#c084fc] px-6 py-3 font-bold text-[#1b0b33] shadow-[0_0_24px_#c084fc88]">{t('create')}</button>
       </form>
+          {/*----------- Mobile Preview --------*/}
+          </div>
+            <div className="flex w-full justify-center">
+              <PhonePreview data={data}/>
+            </div>
+          </section>
+        )}
+        {created && (
+          <div className="mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
+              <div className="text-7xl">🎉</div>
+              <h2 className="text-2xl font-bold">{t("doneTitle")}</h2>
+              <p className="text-[#b3a5d1]">{t("doneHint")}</p>
+            <div
+              dir="ltr"
+              className="w-full items-baseline break-all rounded-xl border border-white/10 bg-[#1e1238] px-3 py-3 text-sm text-[#f6f1ff]">
+                  https://surprise.app/abc123
+            </div>
+
+            <button
+              type="button"
+              className=" flex gap-2 rounded-2xl bg-[#c084fc] px-6 py-3 font-bold text-[#1b0b33] shadow-[0_0_24px_#c084fc88]" >
+             <CopyIcon/> {t("copyLink")}
+            </button>
+
+            {/* <button
+              type="button"
+              className="rounded-2xl border border-white/20 px-6 py-3 font-bold" >
+              {t("viewSurprise")}
+            </button> */}
+
+            <button
+              type="button"
+              onClick={() => setCreated(false)}
+              className="text-[#c084fc] flex gap-2 rounded-2xl border border-white/20 px-6 py-3 font-bold">
+              <PencilIcon/>{t("Edit")}
+            </button>
+          </div>
+        )}
       {/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
       {/* در هر input چیزی بنویس. باید همان لحظه در <pre> عوض شود. */}
-      
-      </div>
-      {/* Mobile Preview */}
-         <div className="flex w-full justify-center">
-          <PhonePreview data={data}/>
         </div>
-      </section>
-    </div>
+      
   )
 }

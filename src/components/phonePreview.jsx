@@ -11,6 +11,8 @@ function normalize(text) {
 }
 
 export default function PhonePreview({ data }) {
+
+  //states
   const [stage, setStage] = useState("envelope");
   const [clickGift, setClickGift] = useState(0);
   const [popped, setPopped] = useState([]);
@@ -18,9 +20,10 @@ export default function PhonePreview({ data }) {
   const [unlock, setUnlock] = useState(false);
   const [tries, setTries] = useState(0);
 
+
   const { t } = useTranslation();
 
-  // متن کاربر، و اگر خالی بود متن نمونه
+  // default input text 
   const receiverName = data.reciver || t("defaultFriend");
   const senderName = data.sender || t("defaultSender");
   const wordsText = data.bubbleWords || t("defaultWords");
@@ -49,6 +52,8 @@ export default function PhonePreview({ data }) {
       setTries(tries + 1);
     }
   }
+
+
 
   function restart() {
     setStage("envelope");
@@ -121,16 +126,16 @@ export default function PhonePreview({ data }) {
         {stage === "bubbles" && (
           <div>
             {!allRevealed && <h2  className="pb-9 text-2xl">{t("textBubbles")}</h2>}
-            <p dir="auto">
+            <p dir="rtl " className="flex flex-wrap justify-center gap-x-2 gap-y-3">
               {words.map((word, i) => (
               <span
                 key={i}
                 className={
                   i < popped.length
-                    ? "font-bold mx-2 text-[#fcd34d]"
+                    ? "font-bold text-[#fcd34d]"
                     : "mx-2 text-transparent border-b-2 border-dashed border-white/20"
                 } >
-                {word}
+                {word}{""}
               </span>
             ))}
             </p>
@@ -179,23 +184,21 @@ export default function PhonePreview({ data }) {
                 key={tries}
                 className={`inline-block text-8xl ${
                   tries > 0 && !unlock ? "shake" : ""
-                }`}
-              >
+                }`}>
                 {unlock ? "🔓" : "🔒"}
               </span>
             </div>
 
             <p className="mt-16 mb-5">{question}</p>
             <input
-              className="rounded-xl px-3 py-2 my-6 text-center text-black"
+              className="text-white rounded-xl px-3 py-2 my-6 text-center text-black"
               type="text"
               value={guess}
               onChange={(e) => setGuess(e.target.value)}
             />
             <button
               onClick={checkAnswer}
-              className="rounded-xl bg-[#c084fc] px-4 py-2 font-bold text-[#1b0b33]"
-            >
+              className="rounded-xl bg-[#c084fc] px-4 py-2 font-bold text-[#1b0b33]">
               باز کن🔑
             </button>
 
@@ -226,6 +229,8 @@ export default function PhonePreview({ data }) {
             </button>
           </div>
         )}
+        {/* -------------step 7 */}
+        {stage === ''}
       </div>
     </div>
   );

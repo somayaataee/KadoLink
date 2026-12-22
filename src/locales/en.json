@@ -30,6 +30,11 @@
   "defaultWords": "Happy birthday, stay happy always",
   "defaultQuestion": "What is 2 plus 2?",
   "defaultAnswer": "4",
-  "defaultMessage": "From the bottom of my heart, I wish you the very best 💜"
+  "defaultMessage": "From the bottom of my heart, I wish you the very best 💜",
+  "doneTitle": "Your surprise is ready!",
+  "doneHint": "Send the link",
+  "copyLink": "Copy link",
+  "viewSurprise": "View surprise",
+  "Edit": "edit"
   
 }
