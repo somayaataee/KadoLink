@@ -229,8 +229,6 @@ export default function PhonePreview({ data }) {
             </button>
           </div>
         )}
-        {/* -------------step 7 */}
-        {stage === ''}
       </div>
     </div>
   );

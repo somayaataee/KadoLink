@@ -1,11 +1,11 @@
 import { useState } from "react";
- import { CopyIcon, PencilIcon } from "@animateicons/react/lucide";
+ import { CheckIcon, CopyIcon, PencilIcon, TicketIcon } from "@animateicons/react/lucide";
 import { useTranslation } from "react-i18next"
 import PhonePreview from "../components/PhonePreview";
 
 export default function Home() {
   const { t, i18n } = useTranslation();
-
+  const copy_link = 'https://surprise.app/abc123';
   //states
   const[data,setData]=useState({
     reciver:'',
@@ -17,6 +17,7 @@ export default function Home() {
 
   });
     const [created,setCreated] = useState(false);
+    const [copied,setCopied] =useState(false);
 
 
   function handleChange(e){
@@ -29,6 +30,13 @@ export default function Home() {
     setCreated(true);
   }
 
+  async function handelCopy(){
+    await navigator.clipboard.writeText(window.location.href)
+    setCopied(true);
+    setTimeout(() => {
+      setCopied(false)
+    }, 2000);
+  }
   return (
     <div className="min-h-screen bg-[#24054f] text-white">
       {/* ---navbar */}
@@ -73,7 +81,7 @@ export default function Home() {
           <label htmlFor="photos">{t("photos")}</label>
           <input id="photos" type="file" accept="image/*" multiple className="rounded-xl border p-2" />
 
-          <button onClick={()=>setStage()} type="submit" className="rounded-2xl bg-[#c084fc] px-6 py-3 font-bold text-[#1b0b33] shadow-[0_0_24px_#c084fc88]">{t('create')}</button>
+          <button type="submit" className="rounded-2xl bg-[#c084fc] px-6 py-3 font-bold text-[#1b0b33] shadow-[0_0_24px_#c084fc88]">{t('create')}</button>
       </form>
           {/*----------- Mobile Preview --------*/}
           </div>
@@ -90,15 +98,25 @@ export default function Home() {
             <div
               dir="ltr"
               className="w-full items-baseline break-all rounded-xl border border-white/10 bg-[#1e1238] px-3 py-3 text-sm text-[#f6f1ff]">
-                  https://surprise.app/abc123
+                  {copy_link}
             </div>
 
-            <button
+            <button onClick={handelCopy}
               type="button"
               className=" flex gap-2 rounded-2xl bg-[#c084fc] px-6 py-3 font-bold text-[#1b0b33] shadow-[0_0_24px_#c084fc88]" >
-             <CopyIcon/> {t("copyLink")}
+             
+            {copied ? (
+                <>
+                    {t("copyName")}<CheckIcon/>
+                </>
+            ) : (
+                <>
+                    <CopyIcon />
+                    {t("copyLink")}
+                </>
+            )}
             </button>
-
+            {/* if wanna see befor send the surprise you make 👇 */}
             {/* <button
               type="button"
               className="rounded-2xl border border-white/20 px-6 py-3 font-bold" >
@@ -113,9 +131,8 @@ export default function Home() {
             </button>
           </div>
         )}
-      {/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
-      {/* در هر input چیزی بنویس. باید همان لحظه در <pre> عوض شود. */}
-        </div>
-      
-  )
-}
+    </div>
+    )
+  }
+  {/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
+  {/* در هر input چیزی بنویس. باید همان لحظه در <pre> عوض شود. */}
