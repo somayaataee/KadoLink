@@ -64,7 +64,6 @@ export default function PhonePreview({ data,photo,fullPage =false }) {
     setTries(0);
   }
 
-
   return (
         <div
           className={
