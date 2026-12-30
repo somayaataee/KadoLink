@@ -36,6 +36,11 @@
   "copyLink": "Copy link",
   "viewSurprise": "View surprise",
   "Edit": "edit",
-  "copyName":"copied"
+  "copyName":"copied",
+  "previewSubtitle": "A little moment made with love",
+  "backToEdit": "Back to edit",
+  "previewTitle": "Preview your surprise",
+  "previewDescription": "See your surprise exactly as it will appear when someone opens it.",
+  "previewFooter": "Made with love and a little magic "
   
 }

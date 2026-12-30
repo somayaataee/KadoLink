@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import MyIcons from "./MyIcons";
+
 
 const bubbleEmojis = ["🤍", "✨", "🎈", "🎉", "♥️", "💞", "🎊", "💐"];
 
@@ -10,7 +12,7 @@ function normalize(text) {
     .replace(/[۰-۹]/g, (c) => "۰۱۲۳۴۵۶۷۸۹".indexOf(c));
 }
 
-export default function PhonePreview({ data }) {
+export default function PhonePreview({ data,photo,fullPage =false }) {
 
   //states
   const [stage, setStage] = useState("envelope");
@@ -40,7 +42,7 @@ export default function PhonePreview({ data }) {
 
     if (next === 3) {
       setStage("oppened");
-      setTimeout(() => setStage("bubbles"), 900);
+      setTimeout(() => setStage("bubbles"), 1000);
     }
   }
 
@@ -53,8 +55,6 @@ export default function PhonePreview({ data }) {
     }
   }
 
-
-
   function restart() {
     setStage("envelope");
     setClickGift(0);
@@ -64,9 +64,15 @@ export default function PhonePreview({ data }) {
     setTries(0);
   }
 
+
   return (
-    <div className="h-155 text-white w-[min(340px,100%)] shrink-0 overflow-hidden rounded-[40px] border-8 border-[#1f1827] shadow-[0_0_25px_rgba(192,132,252,0.6)] bg-linear-to-b from-[#341571] to-[#140a28]">
-      <div className="flex flex-col gap-4 h-full w-full items-center justify-center overflow-y-auto p-5 text-center">
+<div
+  className={
+    fullPage
+      ? "relative w-full min-h-[650px]  px-3 py-8  backdrop-blur-sm sm:rounded-[36px] sm:px-8 sm:py-12 lg:px-14 lg:py-14 h-155 text-white w-[min(340px,100%)] shrink-0 "
+      : "relative w-[300px] min-h-[600px] overflow-hidden rounded-[40px] border-[8px] border-[#171020] bg-[#24054f] shadow-2xl h-155 text-white w-[min(340px,100%)] shrink-0 overflow-hidden rounded-[40px] border-8 shadow-[0_0_25px_rgba(192,132,252,0.6)] bg-linear-to-b from-[#341571] to-[#140a28]"
+  }
+>      <div className="flex flex-col gap-4 h-full w-full items-center justify-center overflow-y-auto p-5 text-center">
 
         {/* ---------step 1 */}
         {stage === "envelope" && (
@@ -91,7 +97,7 @@ export default function PhonePreview({ data }) {
             id="animate-pop"
             onAnimationEnd={() => setStage("gift")}
           >
-            📨
+            <MyIcons name='wiredMail' size={150}/>
           </p>
         )}
 
@@ -106,9 +112,9 @@ export default function PhonePreview({ data }) {
                 {clickGift} {t("roundText")}
               </p>
             )}
-            <button onClick={handelClick} className="float text-8xl">
+            <button onClick={handelClick} className=" text-8xl">
               <span key={clickGift} className="shake inline-block">
-                🎁
+                <MyIcons name='gift' size={120}/>
               </span>
             </button>
           </div>
@@ -118,7 +124,7 @@ export default function PhonePreview({ data }) {
         {stage === "oppened" && (
           <div>
             <p className="text-2xl pb-4 float">{t("open")}!</p>
-            <p className="shake inline-block text-7xl">🎉</p>
+            <p className="shake inline-block text-7xl"><MyIcons name='party' size={90}/></p>
           </div>
         )}
 
@@ -142,7 +148,7 @@ export default function PhonePreview({ data }) {
             <br />
 
             {!allRevealed && (
-              <div className="relative mt-8 h-[330px] w-[270px] overflow-hidden rounded-2xl border border-white/20">
+              <div className="relative mt-8 h-[330px] w-[285px]  overflow-hidden rounded-2xl border border-white/20">
                 {bubbleEmojis.map(
                   (emoji, i) =>
                     !popped.includes(i) && (
@@ -154,7 +160,7 @@ export default function PhonePreview({ data }) {
                           animationDelay: `${-i * 0.8}s`,
                         }}
                         className="bubble absolute h-[64px] w-[64px] rounded-full border border-white/25 bg-white/6 p-2 text-2xl"
-                      >
+>
                         {emoji}
                       </button>
                     )
@@ -185,7 +191,7 @@ export default function PhonePreview({ data }) {
                 className={`inline-block text-8xl ${
                   tries > 0 && !unlock ? "shake" : ""
                 }`}>
-                {unlock ? "🔓" : "🔒"}
+                {unlock ? '🔓' : '🔒'}
               </span>
             </div>
 
@@ -216,8 +222,15 @@ export default function PhonePreview({ data }) {
         {/* ------step 5 */}
         {stage === "final" && (
           <div className="-mt-20">
-            <h2 className="text-2xl font-bold m-7">
-              {t("greeting", { name: receiverName })} 🎉
+            {photo && (
+                <img
+                  src={photo}
+                  alt="Uploaded photo"
+                  className="w-40 m-auto h-40 rounded-2xl object-cover"
+                />
+              )}
+            <h2 className=" text-2xl font-bold m-7">
+              {t("greeting", { name: receiverName })} <MyIcons name='party' size={90}/>
             </h2>
             <p className="my-8">{finalMessage}</p>
             <p className="my-6">{t("fromSender", { sender: senderName })}</p>

@@ -1,8 +1,11 @@
 import { useState } from "react";
- import { CheckIcon, CopyIcon, PencilIcon, TicketIcon } from "@animateicons/react/lucide";
+ import { CheckIcon, CopyIcon, EyeIcon, PencilIcon, TicketIcon } from "@animateicons/react/lucide";
 import { useTranslation } from "react-i18next"
 import PhonePreview from "../components/PhonePreview";
+import PreviewPage from "../components/PreviewPage";
+import MyIcons from "../components/MyIcons";
 
+const burstEmojis = ["🎉", "✨", "💜", "🎈", "🎊", "⭐"]
 export default function Home() {
   const { t, i18n } = useTranslation();
   const copy_link = 'https://surprise.app/abc123';
@@ -14,11 +17,37 @@ export default function Home() {
     question:'',
     answer:'',
     finalMessage:'',
-
   });
-    const [created,setCreated] = useState(false);
+    const [pages,setPages] = useState('form');
     const [copied,setCopied] =useState(false);
+    const [burstKey, setBurstKey] = useState(0);
+    const [photo,setPhoto] =useState(null);
 
+  // ------- Explosion button from the middle
+   const [pieces] = useState(() =>
+  Array.from({ length: 30 }, () => {
+    const angle = Math.random() * Math.PI * 2
+    const distance = 80 + Math.random() * 120
+    return {
+      x: Math.round(Math.cos(angle) * distance),
+      y: Math.round(Math.sin(angle) * distance),
+      r: Math.round(Math.random() * 720 - 360),
+      delay: Math.random() * 0.2,
+      size: 16 + Math.round(Math.random() * 16),
+      emoji: burstEmojis[Math.floor(Math.random() * burstEmojis.length)],
+    }
+  })
+)
+
+if (pages === "preview") {
+  return (
+    <PreviewPage
+      data={data}
+      photo={photo}
+      onBack={() => setPages("done")}
+    />
+  );
+}
 
   function handleChange(e){
     const {name,value} =e.target;
@@ -27,7 +56,14 @@ export default function Home() {
 
     function handelSubmit(e){
     e.preventDefault();
-    setCreated(true);
+    setPages('done');
+  }
+
+  function handelPhoto(e){
+    const file = e.target.files[0];
+    if(file){
+      setPhoto(URL.createObjectURL(file));
+    }
   }
 
   async function handelCopy(){
@@ -37,6 +73,8 @@ export default function Home() {
       setCopied(false)
     }, 2000);
   }
+
+
   return (
     <div className="min-h-screen bg-[#24054f] text-white">
       {/* ---navbar */}
@@ -55,7 +93,7 @@ export default function Home() {
         </div>
       </nav>
     {/* ---main section */}
-      {!created && (
+      {pages=== 'form' && (
       <section className="mx-auto grid max-w-5xl grid-cols-1 items-center justify-items-center gap-8 p-4 lg:grid-cols-2 ">
           <div className="w-full max-w-md">
          
@@ -64,7 +102,7 @@ export default function Home() {
           <input placeholder={t("defaultFriend")} id="reciver" name="reciver" value={data.reciver} onChange={handleChange} type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="sender">{t("sender")}</label>
-          <input dir="rtl" placeholder={t("defaultSender")} id="sender" name="sender" value={data.sender} onChange={handleChange} type="text" className="rounded-xl border p-2" />
+          <input  placeholder={t("defaultSender")} id="sender" name="sender" value={data.sender} onChange={handleChange} type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="bubbleWords">{t("bubbleWords")}</label>
           <input placeholder={t("defaultWords")} id="bubbleWords" name="bubbleWords" value={data.bubbleWords} onChange={handleChange} type="text" className="rounded-xl border p-2" />
@@ -79,20 +117,43 @@ export default function Home() {
           <textarea placeholder={t('defaultMessage')} rows="3" name="finalMessage" value={data.finalMessage} onChange={handleChange} id="finalMessage" type="text" className="rounded-xl border p-2" />
 
           <label htmlFor="photos">{t("photos")}</label>
-          <input id="photos" type="file" accept="image/*" multiple className="rounded-xl border p-2" />
+          <input onChange={handelPhoto} id="photos" type="file" accept="image/*" multiple className="rounded-xl border p-2" />
 
           <button type="submit" className="rounded-2xl bg-[#c084fc] px-6 py-3 font-bold text-[#1b0b33] shadow-[0_0_24px_#c084fc88]">{t('create')}</button>
       </form>
           {/*----------- Mobile Preview --------*/}
           </div>
             <div className="flex w-full justify-center">
-              <PhonePreview data={data}/>
+              <PhonePreview data={data} photo ={photo}/>
             </div>
           </section>
         )}
-        {created && (
+        {pages === 'done' && (
           <div className="mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
-              <div className="text-7xl">🎉</div>
+              {/* ----Explosion button from the middle =----  */}
+              <button
+              type="button"
+              onClick={() => setBurstKey(burstKey + 1)}
+              className="relative text-7xl">
+              <MyIcons name='party' size={120}/>
+              <span key={burstKey} aria-hidden="true">
+                {pieces.map((p, i) => (
+                  <span
+                    key={i}
+                    className="burst-piece"
+                    style={{
+                      "--x": `${p.x}px`,
+                      "--y": `${p.y}px`,
+                      "--r": `${p.r}deg`,
+                      animationDelay: `${p.delay}s`,
+                      fontSize: `${p.size}px`,
+                    }}>
+                    {p.emoji}
+                  </span>
+                ))}
+              </span>
+            </button>
+
               <h2 className="text-2xl font-bold">{t("doneTitle")}</h2>
               <p className="text-[#b3a5d1]">{t("doneHint")}</p>
             <div
@@ -125,9 +186,16 @@ export default function Home() {
 
             <button
               type="button"
-              onClick={() => setCreated(false)}
-              className="text-[#c084fc] flex gap-2 rounded-2xl border border-white/20 px-6 py-3 font-bold">
+              onClick={() => setPages('form')}
+              className="hover:border hover:bg-transparent hover:text-[#c084fc] hover:shadow-none hover:border-white/20 px-6 py-3 font-bold  bg-[#c084fc] px-6 py-3 font-bold text-[#1b0b33] shadow-[0_0_24px_#c084fc88]  flex gap-2 rounded-2xl border border-white/20 px-10 py-3 font-bold">
               <PencilIcon/>{t("Edit")}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setPages("preview")}
+              className="flex gap-2 rounded-2xl hover:border hover:bg-transparent hover:text-[#c084fc] hover:shadow-none hover:border-white/20 px-3 py-3 font-bold  bg-[#c084fc]  text-[#1b0b33] shadow-[0_0_24px_#c084fc88]">
+              <EyeIcon/>{t("viewSurprise")}
             </button>
           </div>
         )}

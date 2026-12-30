@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next"
-import Home from "./pages/Home"
+import Home from "./pages/Home";
+
 
 function App() {
   const { i18n } = useTranslation()
@@ -10,8 +11,8 @@ function App() {
     <div
       dir={isFa ? "rtl" : "ltr"}
       lang={isFa ? "fa" : "en"}
-      className="min-h-screen"
-    >
+      className="min-h-screen">
+        
       <Home />
     </div>
   )
