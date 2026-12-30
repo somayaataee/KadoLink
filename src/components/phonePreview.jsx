@@ -70,8 +70,8 @@ export default function PhonePreview({ data,photo,fullPage =false }) {
             fullPage
               ? "relative w-full min-h-[650px]  px-3 py-8  backdrop-blur-sm sm:rounded-[36px] sm:px-8 sm:py-12 lg:px-14 lg:py-14 h-155 text-white w-[min(340px,100%)] shrink-0 "
               : "relative w-[300px] min-h-[600px] overflow-hidden rounded-[40px] border-[8px] border-[#171020] bg-[#24054f] shadow-2xl h-155 text-white w-[min(340px,100%)] shrink-0 overflow-hidden rounded-[40px] border-8 shadow-[0_0_25px_rgba(192,132,252,0.6)] bg-linear-to-b from-[#341571] to-[#140a28]"
-          }
-        >      <div className="flex flex-col gap-4 h-full w-full items-center justify-center overflow-y-auto p-5 text-center">
+          }>      
+        <div className="flex flex-col gap-4 h-full w-full items-center justify-center overflow-y-auto p-5 text-center">
 
         {/* ---------step 1 */}
         {stage === "envelope" && (
@@ -82,8 +82,7 @@ export default function PhonePreview({ data,photo,fullPage =false }) {
             <p className="pb-10">{t("envelopeHint")}</p>
             <button
               onClick={() => setStage("transition")}
-              className="float text-8xl"
-            >
+              className="float text-8xl">
               💌
             </button>
           </div>
@@ -94,8 +93,7 @@ export default function PhonePreview({ data,photo,fullPage =false }) {
           <p
             className="text-8xl"
             id="animate-pop"
-            onAnimationEnd={() => setStage("gift")}
-          >
+            onAnimationEnd={() => setStage("gift")}>
             <MyIcons name='wiredMail' size={150}/>
           </p>
         )}
@@ -171,8 +169,7 @@ export default function PhonePreview({ data,photo,fullPage =false }) {
             {allRevealed && (
               <button
                 className="m-5 px-5 py-2 rounded-2xl text-black font-bold shadow-[0_0_15px_rgba(192,132,252,0.6)] bg-[#c084fc]"
-                onClick={() => setStage("lock")}
-              >
+                onClick={() => setStage("lock")}>
                 ادامه
               </button>
             )}
@@ -199,8 +196,7 @@ export default function PhonePreview({ data,photo,fullPage =false }) {
               className="text-white rounded-xl px-3 py-2 my-6 text-center text-black"
               type="text"
               value={guess}
-              onChange={(e) => setGuess(e.target.value)}
-            />
+              onChange={(e) => setGuess(e.target.value)}/>
             <button
               onClick={checkAnswer}
               className="rounded-xl bg-[#c084fc] px-4 py-2 font-bold text-[#1b0b33]">
