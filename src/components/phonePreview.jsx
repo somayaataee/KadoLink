@@ -225,8 +225,7 @@ export default function PhonePreview({ data,photo,fullPage =false }) {
                 <img
                   src={photo}
                   alt="Uploaded photo"
-                  className="w-40 m-auto h-40 rounded-2xl object-cover"
-                />
+                  className="w-40 m-auto h-40 rounded-2xl object-cover"/>
               )}
             <h2 className=" text-2xl font-bold m-7">
               {t("greeting", { name: receiverName })} <MyIcons name='party' size={90}/>
@@ -235,8 +234,7 @@ export default function PhonePreview({ data,photo,fullPage =false }) {
             <p className="my-6">{t("fromSender", { sender: senderName })}</p>
             <button
               onClick={restart}
-              className="rounded-xl bg-[#c084fc] px-4 py-2 font-bold text-[#1b0b33]"
-            >
+              className="rounded-xl bg-[#c084fc] px-4 py-2 font-bold text-[#1b0b33]" >
               {t("finalButton")}
             </button>
           </div>
