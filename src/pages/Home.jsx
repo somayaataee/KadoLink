@@ -8,7 +8,7 @@ import MyIcons from "../components/MyIcons";
 const burstEmojis = ["🎉", "✨", "💜", "🎈", "🎊", "⭐"]
 export default function Home() {
   const { t, i18n } = useTranslation();
-  const copy_link = 'https://surprise.app/abc123';
+  const copy_link = 'https://example/abc123';
   //states
   const[data,setData]=useState({
     reciver:'',
