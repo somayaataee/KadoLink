@@ -48,6 +48,9 @@ Start the development server:
 npm run dev
 ```
 
+### Surprise Preview
+![Surprise Preview](./public/images/preview.png)
+
 ---
 
 Made with ❤️ and creativity.
