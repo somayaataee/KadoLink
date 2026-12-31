@@ -1,16 +1,51 @@
-# React + Vite
+# 🎁 Surprise Maker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small creative project for making personalized surprises.
 
-Currently, two official plugins are available:
+With Surprise Maker, you can create a simple surprise by adding your own message, photo, and personal touches.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+##  Features
 
-## React Compiler
+- Personalized messages
+- Add your own photo
+- Interactive surprise experience
+- Simple and clean design
+- Responsive layout
+- Persian and English support
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+##  Built With
 
-## Expanding the ESLint configuration
+- React
+- Tailwind CSS
+- JavaScript
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+##  Project Status
+
+This project is currently a practice project and is still a work in progress.
+
+It currently works without a backend or database. More features and backend functionality may be added in the future.
+
+##  Getting Started
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the project:
+
+```bash
+npm run dev
+```
+
+---
+
+Made with ❤️ and creativity.
