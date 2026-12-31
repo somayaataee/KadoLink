@@ -1,32 +1,34 @@
 # 🎁 Surprise Maker
 
-A small creative project for making personalized surprises.
+A creative little project to make personal surprises more special.
 
-With Surprise Maker, you can create a simple surprise by adding your own message, photo, and personal touches.
+Create your own surprise with photos, messages, and interactive elements.
 
 ##  Features
 
 - Personalized messages
-- Add your own photo
+- Upload personal photos
 - Interactive surprise experience
-- Simple and clean design
-- Responsive layout
-- Persian and English support
+- Animated icons and visual effects
+- Responsive design
+- Persian and English language support
 
-##  Built With
+##  Technologies & Tools
 
-- React
-- Tailwind CSS
-- JavaScript
-- Vite
+- **React** – Building the user interface
+- **JavaScript** – Application functionality
+- **Tailwind CSS** – Styling and responsive layout
+- **Vite** – Development and build tool
+- **Lordicon** – Animated icons
+- **React Icons** – Icon components
 
-##  Project Status
+## Project Status
 
-This project is currently a practice project and is still a work in progress.
+This project is currently a personal practice project and is still a work in progress.
 
-It currently works without a backend or database. More features and backend functionality may be added in the future.
+It works without a backend or database at the moment. More features and backend functionality may be added in future versions.
 
-##  Getting Started
+## Getting Started
 
 Clone the repository:
 
@@ -40,7 +42,7 @@ Install dependencies:
 npm install
 ```
 
-Run the project:
+Start the development server:
 
 ```bash
 npm run dev
