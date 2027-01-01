@@ -1,7 +1,7 @@
-
 import { LordIcon } from "@lordicon/react";
 
 export default function MyIcons({ name, size = 40 }) {
+
   const icons = {
     party: "/icons/party.json",
     gift: "/icons/gift.json",
