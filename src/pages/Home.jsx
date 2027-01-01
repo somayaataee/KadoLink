@@ -5,7 +5,6 @@ import PhonePreview from "../components/PhonePreview";
 import PreviewPage from "../components/PreviewPage";
 import MyIcons from "../components/MyIcons";
 
-
 const burstEmojis = ["🎉", "✨", "💜", "🎈", "🎊", "⭐"]
 export default function Home() {
   const { t, i18n } = useTranslation();
