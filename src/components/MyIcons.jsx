@@ -3,9 +3,9 @@ import { LordIcon } from "@lordicon/react";
 export default function MyIcons({name,size}) {
 
   const icons={
-    party:'../../public/icons/party.json',
-    gift:'../../public/icons/gift.json',
-    wiredMail:'../../public/icons/wiredMail.json'
+    party:'/icons/party.json',
+    gift:'/icons/gift.json',
+    wiredMail:'/icons/wiredMail.json'
   }
   return (
     <>
