@@ -199,7 +199,12 @@ if (pages === "preview") {
             </button>
           </div>
         )}
+        {/* ------------- Footer */}
+      <footer className="relative z-10 border-t border-white/10 px-5 py-7 text-center">
+        <p>Created by<a href="" className=" text-[#c084fc] relative z-10 px-2 text-center font-serif">Somaya Ataie</a></p>
+      </footer>
     </div>
+    
     )
   }
   {/* <pre>{JSON.stringify(data, null, 2)}</pre> */}

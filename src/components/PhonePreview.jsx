@@ -10,7 +10,6 @@ function normalize(text) {
     .toLowerCase()
     .replace(/[۰-۹]/g, (c) => "۰۱۲۳۴۵۶۷۸۹".indexOf(c));
 }
-
 export default function PhonePreview({ data,photo,fullPage =false }) {
 
   //states
@@ -20,7 +19,6 @@ export default function PhonePreview({ data,photo,fullPage =false }) {
   const [guess, setGuess] = useState("");
   const [unlock, setUnlock] = useState(false);
   const [tries, setTries] = useState(0);
-
 
   const { t } = useTranslation();
 

@@ -67,9 +67,7 @@ export default function PreviewPage({ data, photo, onBack }) {
 
        {/* ------------- Footer */}
       <footer className="relative z-10 border-t border-white/10 px-5 py-7 text-center">
-        <p className="text-xs text-purple-200/50">
-          {t('previewFooter')}
-        </p>
+        <p>Created by<a href="" className=" text-[#c084fc] relative z-10 px-2 text-center font-serif">Somaya Ataie</a></p>
       </footer>
     </main>
   );
