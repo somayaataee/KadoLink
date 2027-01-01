@@ -34,7 +34,7 @@ textarea {
 }
 
 #animate-pop {
-  animation: pop 0.7s ease-in-out forwards;
+  animation: pop 0.9s ease-in-out forwards;
 }
 @keyframes pop {
   0% {
