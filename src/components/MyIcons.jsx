@@ -1,4 +1,3 @@
-
 import { LordIcon } from "@lordicon/react";
 
 export default function MyIcons({ name, size = 60 }) {
@@ -10,6 +9,7 @@ export default function MyIcons({ name, size = 60 }) {
 
   return (
     <LordIcon
+    
       key={name}
       src={icons[name]}
       trigger="loop"
