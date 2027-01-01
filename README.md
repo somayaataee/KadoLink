@@ -49,7 +49,7 @@ npm run dev
 ```
 
 ### Surprise Preview
-![Surprise Preview](/images/preview.png)
+![Surprise Preview](./images/preview.png)
 
 ---
 
